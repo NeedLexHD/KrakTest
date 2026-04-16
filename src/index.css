@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-apple-blue: #007AFF;
+  --color-apple-green: #34C759;
+  --color-apple-red: #FF3B30;
+  --color-apple-purple: #BF5AF2;
+  --color-apple-orange: #FF9500;
+  --color-apple-pink: #FF2D55;
+  
+  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+  --shadow-glass-dark: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+@layer base {
+  body {
+    @apply bg-fixed font-sans text-[#1C1C1E] dark:text-[#F5F5F7] antialiased min-h-screen overflow-hidden;
+    background: radial-gradient(circle at top left, #f8fafc, #f1f5f9, #eff6ff);
+  }
+
+  .dark body {
+    background: radial-gradient(circle at top left, #0f172a, #020617, #0f172a);
+  }
+
+  * {
+    @apply selection:bg-apple-blue/20 selection:text-apple-blue;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border border-white/40 dark:border-white/5 rounded-3xl shadow-glass dark:shadow-glass-dark transition-all duration-300;
+  }
+  
+  .glass-sidebar {
+    @apply bg-white/40 dark:bg-slate-900/40 backdrop-blur-2xl border-r border-white/20 dark:border-white/5 shadow-xl;
+  }
+
+  .glass-nav {
+    @apply bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl border-b border-white/20 dark:border-white/5;
+  }
+
+  .glass-button-primary {
+    @apply px-4 py-2 rounded-xl font-medium transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2 bg-apple-blue text-white hover:bg-apple-blue/90 shadow-lg shadow-apple-blue/25 hover:shadow-apple-blue/40;
+  }
+
+  .glass-button-secondary {
+    @apply px-4 py-2 rounded-xl font-medium transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2 bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/20;
+  }
+
+  .glass-button-danger {
+    @apply px-4 py-2 rounded-xl font-medium transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2 bg-apple-red text-white hover:bg-apple-red/90 shadow-lg shadow-apple-red/25 hover:shadow-apple-red/40;
+  }
+
+  .ios-toggle {
+    @apply relative inline-flex h-6 w-11 items-center rounded-full transition-all duration-300 focus:outline-none cursor-pointer;
+  }
+
+  .ios-toggle-thumb {
+    @apply inline-block h-5 w-5 transform rounded-full bg-white transition-transform duration-300 ease-in-out shadow-md;
+  }
+
+  .input-field {
+    @apply w-full bg-slate-50/50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-apple-blue/40 transition-all font-medium;
+  }
+
+  .label-text {
+    @apply text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5 block;
+  }
+
+  .data-value {
+    @apply font-mono tracking-tight;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-700 rounded-full hover:bg-slate-400 dark:hover:bg-slate-600 transition-colors;
+}
+
+/* Custom scrollbar for glass look */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
